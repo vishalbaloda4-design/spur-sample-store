@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Home, Inbox, BarChart3, Megaphone, MessageSquareText, Bot, Workflow,
   MessagesSquare, Contact, Filter, ShoppingBag, ReceiptIndianRupee, Settings,
@@ -63,6 +63,30 @@ const initialChats: Chat[] = [
 
 const fmt = (n: number) => '₹' + n.toLocaleString('en-IN')
 
+/* Animated number: counts from the previous value to the new one */
+function CountUp({ value, start, format = (n: number) => n.toLocaleString('en-IN') }: { value: number; start?: number; format?: (n: number) => string }) {
+  const [shown, setShown] = useState(start ?? value)
+  const from = useRef(start ?? value)
+  useEffect(() => {
+    const start = from.current, end = value
+    if (start === end) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) { setShown(end); from.current = end; return }
+    let raf = 0
+    const t0 = performance.now(), dur = 1100
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur)
+      const e = 1 - Math.pow(1 - k, 3)
+      setShown(Math.round(start + (end - start) * e))
+      if (k < 1) raf = requestAnimationFrame(tick)
+      else from.current = end
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [value])
+  return <>{format(shown)}</>
+}
+
 export default function App() {
   const [view, setView] = useState<View>('home')
   const [modal, setModal] = useState<Modal>(null)
@@ -71,6 +95,8 @@ export default function App() {
   const [activeId, setActiveId] = useState('riya')
   const [connected, setConnected] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
+  const [seenCart, setSeenCart] = useState(false)
+  const markSeen = useCallback(() => setSeenCart(true), [])
 
   const doneCount = Object.values(done).filter(Boolean).length
   const cartTotal = BASE_CART + (done.cart ? RECOVERED_ORDER : 0)
@@ -150,13 +176,14 @@ export default function App() {
           </div>
         )}
 
-        <div className="scroll">
+        <div className="scroll" key={view + (connected ? '-live' : '')}>
           {view === 'home' ? (
             connected ? (
               <EmptyAfterConnect />
             ) : (
               <HomeView
                 done={done} doneCount={doneCount} earned={earned} cartTotal={cartTotal}
+                seenCart={seenCart} markSeen={markSeen}
                 chats={chats} openChat={openChat} openPhone={() => setModal('phone')}
                 openConnect={() => setModal('connect')}
               />
@@ -262,9 +289,11 @@ function TopBar({ connected }: { connected: boolean }) {
 
 function HomeView(props: {
   done: Record<TaskId, boolean>; doneCount: number; earned: number; cartTotal: number
+  seenCart: boolean; markSeen: () => void
   chats: Chat[]; openChat: (id: string) => void; openPhone: () => void; openConnect: () => void
 }) {
-  const { done, doneCount, earned, cartTotal, chats, openChat, openPhone, openConnect } = props
+  const { done, doneCount, earned, cartTotal, seenCart, markSeen, chats, openChat, openPhone, openConnect } = props
+  useEffect(() => { if (done.cart && !seenCart) { const t = setTimeout(markSeen, 1300); return () => clearTimeout(t) } }, [done.cart, seenCart, markSeen])
   const tasks: { id: TaskId; icon: typeof Home; title: string; body: string; cta: string; go: () => void }[] = [
     { id: 'ai', icon: Sparkles, title: 'Let the AI answer a refund question', body: 'Riya got a damaged pair of earrings. See how the AI agent replies.', cta: 'Open chat', go: () => openChat('riya') },
     { id: 'cart', icon: ShoppingCart, title: 'Win back an abandoned cart', body: 'Arjun left a ₹2,499 jhumka set. Send one message and watch the order come in.', cta: 'Open chat', go: () => openChat('arjun') },
@@ -277,7 +306,7 @@ function HomeView(props: {
       <h1>Good morning</h1>
       <p className="sub">This is how a store like yours runs on Spur. Everything below is sample data.</p>
 
-      <section className={'card tryout' + (allDone ? ' tryout-done' : '')}>
+      <section className={'card tryout' + (allDone ? ' tryout-done' : '')} key={allDone ? 'ready' : 'tasks'}>
         {allDone ? (
           <div className="ready">
             <div>
@@ -320,9 +349,9 @@ function HomeView(props: {
       <div className="stats">
         <div className="card stat stat-money">
           <div className="stat-label">Earned through Spur</div>
-          <div className={'stat-value' + (done.cart ? ' bump' : '')} key={earned}>{fmt(earned)}</div>
+          <div className={'stat-value' + (seenCart ? '' : done.cart ? ' bump' : '')}><CountUp value={earned} start={seenCart ? earned : BASE_CART + BASE_BROADCAST} format={fmt} /></div>
           <div className="split">
-            <span><i className="dot dot-blue" />Cart recovery {fmt(cartTotal)}</span>
+            <span><i className="dot dot-blue" />Cart recovery <CountUp value={cartTotal} start={seenCart ? cartTotal : BASE_CART} format={fmt} /></span>
             <span><i className="dot dot-amber" />Broadcasts {fmt(BASE_BROADCAST)}</span>
           </div>
         </div>
@@ -333,7 +362,7 @@ function HomeView(props: {
         </div>
         <div className="card stat">
           <div className="stat-label">Carts recovered</div>
-          <div className="stat-value">{done.cart ? 14 : 13}</div>
+          <div className="stat-value"><CountUp value={done.cart ? 14 : 13} start={seenCart ? undefined : 13} /></div>
           <div className="stat-foot">from 212 abandoned checkouts</div>
         </div>
       </div>
