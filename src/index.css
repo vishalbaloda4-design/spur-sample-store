@@ -309,3 +309,64 @@ svg.lucide { stroke-width: 1.75; }
 .bubble-btn:hover { background: #f3fdf0; }
 .typing span { background: #2e9e5b; }
 .phone-preview .bubble.out { border: 0; }
+
+/* ---------- Spur (shadcn) component match ---------- */
+/* buttons: primary, outline (secondary), ghost/link (tertiary) */
+.btn { height: 40px; padding: 0 12px; gap: 6px; font-size: 14px; font-weight: 500; border-radius: var(--radius-md); }
+.btn-sm { height: 32px; padding: 0 10px; font-size: 13px; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: var(--blue-600); }
+.btn-ghost { color: var(--blue); background: transparent; }
+.btn-ghost:hover { background: var(--side); }
+.btn:active, .btn-outline:active { transform: translateY(1px); }
+.btn:focus-visible, .btn-outline:focus-visible, .nav-item:focus-visible, .row:focus-visible, .chat-item:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(60, 119, 241, .45); }
+
+/* badges: rounded-full, border, muted fill, xs semibold */
+.badge { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--side); color: var(--ink); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.badge-success { background: var(--green-50); border-color: #a4f4cf; color: var(--green); }
+.badge svg { width: 12px; height: 12px; }
+
+/* cards: rounded-xl, border, shadow-xs */
+.card { border-radius: 12px; border-color: var(--line); box-shadow: var(--shadow-xs); }
+.tryout { background: #fff; border-color: var(--line); }
+.tryout-done { background: #fff; border-color: #a4f4cf; }
+.task { border-radius: 10px; }
+.task-icon { border-radius: var(--radius-md); }
+.stat-money { border-color: var(--line); }
+
+/* alerts / inline hints: shadcn alert look */
+.coach { background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-xs); }
+.coach-done { background: var(--green-50); border-color: #a4f4cf; }
+.event { border-color: var(--line); }
+
+/* dialog: light overlay with blur, rounded-xl content, ring, title + muted description */
+.overlay { background: rgba(0, 0, 0, .25); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.modal { border-radius: 14px; padding: 24px; gap: 16px; box-shadow: 0 0 0 1px rgba(2, 6, 24, .08), 0 20px 40px -12px rgba(2, 6, 24, .25); }
+.modal h2 { font-size: 18px; font-weight: 600; }
+.modal p { font-size: 14px; }
+.modal-x { width: 28px; height: 28px; border-radius: var(--radius-md); display: grid; place-items: center; top: 16px; right: 16px; opacity: .7; transition: opacity .15s, background .15s; }
+.modal-x:hover { opacity: 1; background: var(--side); }
+.modal-actions { gap: 8px; }
+@keyframes dialogIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.modal { animation: dialogIn .2s var(--ease-out); }
+
+/* toast: sonner style, white card bottom-right */
+.toast { left: auto; right: 24px; bottom: 24px; transform: none; width: 360px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; gap: 10px; font-size: 13px; font-weight: 500; box-shadow: 0 4px 12px rgba(2, 6, 24, .08); align-items: flex-start; line-height: 1.4; }
+.toast-icon { width: 18px; height: 18px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+.toast-icon svg { color: #fff; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.toast { animation: toastIn .35s var(--ease-out); }
+
+/* sidebar and nav */
+.sidebar { background: var(--side); }
+.nav-item { border-radius: var(--radius-md); font-size: 14px; padding: 8px 10px; gap: 10px; }
+.nav-item:hover { background: #e2e8f0; }
+.nav-item.active { background: #dfe8fd; color: var(--blue); font-weight: 600; }
+.nav-label { font-size: 11px; padding: 18px 10px 6px; }
+
+.toast { top: 76px; bottom: auto; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+/* shadcn card spacing: px-6 / py-6 */
+.stat { padding: 20px 24px; }
+.tryout { padding: 24px; }
