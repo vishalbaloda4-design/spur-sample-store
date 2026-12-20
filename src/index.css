@@ -288,3 +288,7 @@ kbd { font-family: inherit; font-size: 11px; background: var(--side); border: 1p
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Spur uses Lucide icons at a 1.75 stroke */
+svg.lucide { stroke-width: 1.75; }
+.logo-mark svg.lucide { stroke-width: 2.4; }
