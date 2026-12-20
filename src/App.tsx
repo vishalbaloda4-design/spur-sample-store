@@ -4,7 +4,7 @@ import {
   MessagesSquare, Contact, Filter, ShoppingBag, ReceiptIndianRupee, Settings,
   ArrowLeftRight, Search, HelpCircle, ChevronsUpDown, FlaskConical, Check,
   Sparkles, ShoppingCart, Smartphone, ArrowRight, X, PanelLeft, Send,
-  PartyPopper, Zap, User, CheckCheck, Camera, Smile, Paperclip, Image as ImageIcon, Plus,
+  PartyPopper, CalendarDays, Zap, User, CheckCheck, Camera, Smile, Paperclip, Image as ImageIcon, Plus,
 } from 'lucide-react'
 
 type TaskId = 'ai' | 'cart' | 'phone'
@@ -345,7 +345,7 @@ function HomeView(props: {
         )}
       </section>
 
-      <div className="section-head"><h3>Results</h3><span className="chip">Last 30 days · sample</span></div>
+      <div className="section-head"><h3>Results</h3><button className="btn-outline"><CalendarDays size={16} /> Last 30 days</button></div>
       <div className="stats">
         <div className="card stat stat-money">
           <div className="stat-label">Earned through Spur</div>

@@ -1,18 +1,21 @@
 :root {
-  --blue: #1d63ed;
-  --blue-600: #1652c9;
+  /* tokens taken from Spur's own stylesheet (use.spurnow.com) */
+  --blue: #1f65ef;
+  --blue-600: #1055e0;
   --blue-50: #eef3fe;
-  --ink: #0f172a;
-  --ink-2: #334155;
-  --muted: #64748b;
-  --line: #e6e8ee;
-  --side: #f5f6f8;
-  --amber-50: #fff8eb;
-  --amber-200: #fde2a8;
-  --amber-700: #a35a06;
-  --green: #16a34a;
-  --green-50: #ecfdf3;
-  font-family: 'Inter', system-ui, sans-serif;
+  --ink: #020618;
+  --ink-2: #314158;
+  --muted: #62748e;
+  --line: #e2e8f0;
+  --side: #f1f5f9;
+  --amber-50: #fffbeb;
+  --amber-200: #fde68a;
+  --amber-700: #bb4d00;
+  --green: #007a55;
+  --green-50: #ecfdf5;
+  --radius-md: 6px;
+  --shadow-xs: 0 1px 2px 0 #0000000d;
+  font-family: 'Geist', system-ui, sans-serif;
   color: var(--ink);
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
@@ -292,3 +295,17 @@ kbd { font-family: inherit; font-size: 11px; background: var(--side); border: 1p
 /* Spur uses Lucide icons at a 1.75 stroke */
 svg.lucide { stroke-width: 1.75; }
 .logo-mark svg.lucide { stroke-width: 2.4; }
+
+/* Spur's outline button (border, card background, shadow-xs, rounded-md, h-10) */
+.btn-outline { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-md); background: #fff; color: var(--ink); font-weight: 500; font-size: 14px; box-shadow: var(--shadow-xs); transition: background .15s, transform .12s var(--ease-out); }
+.btn-outline:hover { background: var(--side); }
+.btn-outline:active { transform: translateY(1px); }
+.btn { border-radius: var(--radius-md); }
+
+/* Spur's new inbox bubbles: inbound on card with border, outbound on WhatsApp green */
+.bubble.in { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+.bubble.out { background: #ddfbd5; border: 1px solid #c6ebbc; color: #0b2a17; }
+.bubble-btn { background: #fff; border: 1px solid #c6ebbc; color: #0b6b3a; font-weight: 600; }
+.bubble-btn:hover { background: #f3fdf0; }
+.typing span { background: #2e9e5b; }
+.phone-preview .bubble.out { border: 0; }
